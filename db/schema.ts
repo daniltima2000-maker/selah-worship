@@ -19,3 +19,7 @@ export const songSettings = sqliteTable('song_settings', {
   id: text('id').primaryKey(), userId: text('user_id').notNull(), songId: text('song_id').notNull(),
   displayKey: text('display_key').notNull(), capo: integer('capo').notNull().default(0),
 }, table => [uniqueIndex('idx_song_settings_user_song').on(table.userId,table.songId)]);
+export const notes = sqliteTable('notes',{id:text('id').primaryKey(),userId:text('user_id').notNull(),title:text('title').notNull(),body:text('body').notNull(),createdAt:integer('created_at').notNull()});
+export const chatMessages = sqliteTable('chat_messages',{id:text('id').primaryKey(),userId:text('user_id').notNull(),author:text('author').notNull(),body:text('body').notNull(),createdAt:integer('created_at').notNull()});
+export const announcements = sqliteTable('announcements',{id:text('id').primaryKey(),title:text('title').notNull(),body:text('body').notNull(),author:text('author').notNull(),createdAt:integer('created_at').notNull()});
+export const songNotes = sqliteTable('song_notes',{id:text('id').primaryKey(),userId:text('user_id').notNull(),songId:text('song_id').notNull(),body:text('body').notNull()});

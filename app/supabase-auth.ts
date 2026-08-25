@@ -23,3 +23,4 @@ export async function getSupabaseUser(): Promise<SelahUser|null> {
     return {userId:user.id,email,displayName:displayNames[email]||email.split('@')[0]};
   } catch { return null; }
 }
+export async function hasRefreshToken(){return Boolean((await cookies()).get(REFRESH_COOKIE)?.value)}

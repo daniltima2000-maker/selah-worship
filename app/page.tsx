@@ -1,5 +1,6 @@
-import { getSupabaseUser } from './supabase-auth';
+import { getSupabaseUser, hasRefreshToken } from './supabase-auth';
 import Dashboard from './dashboard';
 import Login from './login';
+import SessionRefresh from './session-refresh';
 export const dynamic = 'force-dynamic';
-export default async function Home(){const user=await getSupabaseUser();return user?<Dashboard userName={user.displayName} signOutPath="/api/auth/logout"/>:<Login/>}
+export default async function Home(){const user=await getSupabaseUser();if(user)return <Dashboard userName={user.displayName} signOutPath="/api/auth/logout"/>;return await hasRefreshToken()?<SessionRefresh/>:<Login/>}
