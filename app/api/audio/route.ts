@@ -1,7 +1,7 @@
 import { env } from 'cloudflare:workers';
-import { getChatGPTUser } from '../../chatgpt-auth';
+import { getSupabaseUser } from '../../supabase-auth';
 export async function POST(request: Request) {
-  const user=await getChatGPTUser(); if(!user)return Response.json({error:'Unauthorized'},{status:401});
+  const user=await getSupabaseUser(); if(!user)return Response.json({error:'Unauthorized'},{status:401});
   const form=await request.formData(),songId=String(form.get('songId')||''),file=form.get('file');
   if(!songId||!(file instanceof File))return Response.json({error:'Invalid upload'},{status:400});
   if(!['audio/mpeg','audio/mp3','audio/wav','audio/x-wav'].includes(file.type)&&! /\.(mp3|wav)$/i.test(file.name))return Response.json({error:'Only MP3 or WAV'},{status:415});
