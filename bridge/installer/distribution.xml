@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+  <title>Selah Bridge</title>
+  <organization>ru.selahworship</organization>
+  <welcome file="welcome.html"/>
+  <conclusion file="conclusion.html"/>
+  <options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+  <domains enable_localSystem="true" enable_currentUserHome="false" enable_anywhere="false"/>
+  <volume-check><allowed-os-versions><os-version min="13.0"/></allowed-os-versions></volume-check>
+  <choices-outline><line choice="bridge"/></choices-outline>
+  <choice id="bridge" visible="false" title="Selah Bridge">
+    <pkg-ref id="ru.selahworship.bridge.installer"/>
+  </choice>
+  <pkg-ref id="ru.selahworship.bridge.installer" version="9.1" onConclusion="none">SelahBridge-component.pkg</pkg-ref>
+</installer-gui-script>

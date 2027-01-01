@@ -36,3 +36,17 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+
+# Local handoff notes, private configuration and deployment snapshots
+/ПЕРЕДАЧА-В-ДРУГОЙ-ЧАТ.md
+/ПЕРЕНОС-ПРОЕКТА.md
+/PROJECT_HISTORY.md
+/START_HERE.md
+/AGENTS.md
+/selah-storage-config.php
+/reg-dist/
+/updates/
+/*.zip
+*.tsbuildinfo
+*.p12
+*.key

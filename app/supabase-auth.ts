@@ -8,7 +8,7 @@ export const REFRESH_COOKIE = 'selah_refresh_token';
 export type SelahUser = { userId: string; email: string; displayName: string };
 const displayNames: Record<string,string> = {
   'arina@selah.team':'Арина','karina@selah.team':'Карина','anastasiya@selah.team':'Анастасия',
-  'ivan@selah.team':'Иван','danil@selah.team':'Данил','pavel@selah.team':'Павел','konstantin@selah.team':'Константин',
+  'ivan@selah.team':'Иван','danil@selah.team':'Данил','pavel@selah.team':'Павел','konstantin@selah.team':'Константин','konstantin-sound@selah.team':'Константин — Звук',
 };
 
 export async function getSupabaseUser(): Promise<SelahUser|null> {
